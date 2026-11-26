@@ -1,0 +1,452 @@
+{
+  "nike": {
+    "name": "Nike",
+    "website": "https://nike.com",
+    "image": "/store-assets/store-01.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=nike.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "arc'teryx": {
+    "name": "Arc'teryx",
+    "website": "https://arcteryx.com",
+    "image": "/store-assets/store-02.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=arcteryx.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "alo yoga": {
+    "name": "Alo Yoga",
+    "website": "https://aloyoga.com",
+    "image": "/store-assets/store-03.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=aloyoga.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "champs sports": {
+    "name": "Champs Sports",
+    "website": "https://champssports.com",
+    "image": "/store-assets/store-04.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=champssports.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "foot locker": {
+    "name": "Foot Locker",
+    "website": "https://footlocker.ca",
+    "image": "/store-assets/store-05.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=footlocker.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "jd sports": {
+    "name": "JD Sports",
+    "website": "https://jdsports.ca",
+    "image": "/store-assets/store-06.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=jdsports.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "lululemon": {
+    "name": "Lululemon",
+    "website": "https://lululemon.com",
+    "image": "/store-assets/store-07.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=lululemon.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "sport chek": {
+    "name": "Sport Chek",
+    "website": "https://sportchek.ca",
+    "image": "/store-assets/store-08.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=sportchek.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "apple": {
+    "name": "Apple",
+    "website": "https://apple.com",
+    "image": "/store-assets/store-09.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=apple.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "samsung": {
+    "name": "Samsung",
+    "website": "https://samsung.com",
+    "image": "/store-assets/store-10.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=samsung.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "bell": {
+    "name": "Bell",
+    "website": "https://bell.ca",
+    "image": "/store-assets/store-11.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=bell.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "rogers": {
+    "name": "Rogers",
+    "website": "https://rogers.com",
+    "image": "/store-assets/store-12.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=rogers.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "sephora": {
+    "name": "Sephora",
+    "website": "https://sephora.com",
+    "image": "/store-assets/store-13.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=sephora.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "bath & body works": {
+    "name": "Bath & Body Works",
+    "website": "https://bathandbodyworks.ca",
+    "image": "/store-assets/store-14.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=bathandbodyworks.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "aesop": {
+    "name": "Aesop",
+    "website": "https://aesop.com",
+    "image": "/store-assets/store-15.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=aesop.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "shoppers drug mart": {
+    "name": "Shoppers Drug Mart",
+    "website": "https://shoppersdrugmart.ca",
+    "image": "/store-assets/store-16.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=shoppersdrugmart.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "trade secrets": {
+    "name": "Trade Secrets",
+    "website": "https://tradesecrets.ca",
+    "image": "/store-assets/store-17.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=tradesecrets.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "the body shop": {
+    "name": "The Body Shop",
+    "website": "https://thebodyshop.com",
+    "image": "/store-assets/store-18.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=thebodyshop.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "zara": {
+    "name": "Zara",
+    "website": "https://zara.com",
+    "image": "/store-assets/store-19.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=zara.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "h&m": {
+    "name": "H&M",
+    "website": "https://hm.com",
+    "image": "/store-assets/store-20.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=hm.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "uniqlo": {
+    "name": "Uniqlo",
+    "website": "https://uniqlo.com",
+    "image": "/store-assets/store-21.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=uniqlo.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "aritzia": {
+    "name": "Aritzia",
+    "website": "https://aritzia.com",
+    "image": "/store-assets/store-22.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=aritzia.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "american eagle outfitters": {
+    "name": "American Eagle Outfitters",
+    "website": "https://ae.com",
+    "image": "/store-assets/store-23.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=ae.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "abercrombie & fitch": {
+    "name": "Abercrombie & Fitch",
+    "website": "https://abercrombie.com",
+    "image": "/store-assets/store-24.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=abercrombie.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "banana republic": {
+    "name": "Banana Republic",
+    "website": "https://bananarepublic.ca",
+    "image": "/store-assets/store-25.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=bananarepublic.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "ardene": {
+    "name": "Ardene",
+    "website": "https://ardene.com",
+    "image": "/store-assets/store-26.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=ardene.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "garage": {
+    "name": "Garage",
+    "website": "https://garageclothing.com",
+    "image": "/store-assets/store-27.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=garageclothing.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "dynamite": {
+    "name": "Dynamite",
+    "website": "https://dynamiteclothing.com",
+    "image": "/store-assets/store-28.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=dynamiteclothing.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "roots": {
+    "name": "Roots",
+    "website": "https://roots.com",
+    "image": "/store-assets/store-29.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=roots.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "old navy": {
+    "name": "Old Navy",
+    "website": "https://oldnavy.ca",
+    "image": "/store-assets/store-30.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=oldnavy.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "simons": {
+    "name": "Simons",
+    "website": "https://simons.ca",
+    "image": "/store-assets/store-31.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=simons.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "oak + fort": {
+    "name": "OAK + FORT",
+    "website": "https://oakandfort.com",
+    "image": "/store-assets/store-32.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=oakandfort.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "michael kors": {
+    "name": "Michael Kors",
+    "website": "https://michaelkors.com",
+    "image": "/store-assets/store-33.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=michaelkors.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "tory burch": {
+    "name": "Tory Burch",
+    "website": "https://toryburch.com",
+    "image": "/store-assets/store-34.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=toryburch.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "victoria's secret": {
+    "name": "Victoria's Secret",
+    "website": "https://victoriassecret.com",
+    "image": "/store-assets/store-35.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=victoriassecret.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "aldo": {
+    "name": "ALDO",
+    "website": "https://aldoshoes.com",
+    "image": "/store-assets/store-36.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=aldoshoes.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "browns shoes": {
+    "name": "Browns Shoes",
+    "website": "https://brownsshoes.com",
+    "image": "/store-assets/store-37.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=brownsshoes.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "skechers": {
+    "name": "Skechers",
+    "website": "https://skechers.ca",
+    "image": "/store-assets/store-38.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=skechers.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "softmoc": {
+    "name": "SoftMoc",
+    "website": "https://softmoc.com",
+    "image": "/store-assets/store-39.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=softmoc.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "steve madden": {
+    "name": "Steve Madden",
+    "website": "https://stevemadden.ca",
+    "image": "/store-assets/store-40.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=stevemadden.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "pandora": {
+    "name": "Pandora",
+    "website": "https://ca.pandora.net",
+    "image": "/store-assets/store-41.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=ca.pandora.net&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "swarovski": {
+    "name": "Swarovski",
+    "website": "https://swarovski.com",
+    "image": "/store-assets/store-42.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=swarovski.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "mejuri": {
+    "name": "Mejuri",
+    "website": "https://mejuri.com",
+    "image": "/store-assets/store-43.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=mejuri.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "michael hill fine jewellers": {
+    "name": "Michael Hill Fine Jewellers",
+    "website": "https://michaelhill.ca",
+    "image": "/store-assets/store-44.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=michaelhill.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "coach": {
+    "name": "Coach",
+    "website": "https://coach.com",
+    "image": "/store-assets/store-45.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=coach.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "indigo": {
+    "name": "Indigo",
+    "website": "https://indigo.ca",
+    "image": "/store-assets/store-46.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=indigo.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "miniso": {
+    "name": "Miniso",
+    "website": "https://miniso.ca",
+    "image": "/store-assets/store-47.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=miniso.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "crate & barrel": {
+    "name": "Crate & Barrel",
+    "website": "https://crateandbarrel.ca",
+    "image": "/store-assets/store-48.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=crateandbarrel.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "winners": {
+    "name": "Winners",
+    "website": "https://winners.ca",
+    "image": "/store-assets/store-49.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=winners.ca&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  },
+  "holt renfrew": {
+    "name": "Holt Renfrew",
+    "website": "https://holtrenfrew.com",
+    "image": "/store-assets/store-50.webp",
+    "logo": "https://www.google.com/s2/favicons?domain=holtrenfrew.com&sz=256",
+    "source": "AI-generated illustrative product photography; not a photograph of this retailer or its products",
+    "image_type": "illustrative_generated",
+    "product_visual": "AI-generated category-appropriate product image with store-specific label"
+  }
+}

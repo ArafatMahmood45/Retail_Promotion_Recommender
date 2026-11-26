@@ -12,3 +12,6 @@ Uses the existing FastAPI history-aware recommender and SQLite demo interaction 
 6. Profile displays SQLite demo activity and can reset activity for the selected shopper/date.
 
 The CSVs in `public/` are synthetic and provide store discovery. The API provides personalized rankings. No real checkout or authentication is implemented. Views have zero model preference weight. The model uses new interaction history for inference; its neural weights are not retrained on each action.
+
+## Store image placeholders
+Each store uses a unique stable photo from Picsum (`picsum.photos/seed/...`) rather than sharing its category photo. These are **generic placeholder photos**, not verified photos of the store, its products, or its logo. Category tiles continue using the curated category photos. An internet connection is needed. To use accurate store photos, add licensed image URLs to the `storePhotos` object in `src/main.jsx`, keyed by lowercase store name (for example `nike`).

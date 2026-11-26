@@ -4,6 +4,7 @@ from datetime import date as Date, datetime, time
 from pathlib import Path
 from typing import Literal, Optional
 import sqlite3
+import os
 
 import pandas as pd
 
@@ -15,7 +16,7 @@ from recommend import PromotionRecommender
 
 
 BASE = Path(__file__).resolve().parent
-DATABASE = BASE / "demo_interactions.db"
+DATABASE = Path(os.environ.get("DATABASE_PATH", str(BASE / "demo_interactions.db")))
 
 recommender = None
 
@@ -30,6 +31,7 @@ def get_connection():
 
 
 def initialize_database():
+    DATABASE.parent.mkdir(parents=True, exist_ok=True)
     with get_connection() as connection:
         connection.execute(
             """
