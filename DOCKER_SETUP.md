@@ -1,18 +1,64 @@
-# Single-container setup
+# Docker Setup
 
-Open Docker Desktop and a PowerShell terminal in this project root.
+The Retail Promotion Recommender application is packaged into a single Docker container containing the React frontend, FastAPI backend, PyTorch recommendation model, and SQLite database integration.
 
-```powershell
-docker build -t square-one-deals:local .
-docker run -d --name square-one-deals -p 127.0.0.1:8080:8000 -v square-one-data:/data square-one-deals:local
-```
+## 1. Build the Docker Image
 
-Open http://localhost:8080 (UI), http://localhost:8080/docs (API docs), or http://localhost:8080/health (health). React is compiled during the image build; FastAPI serves its static files and API from one process. Node is not included in the final image. The named volume starts with a fresh SQLite database and persists interactions across container replacements. No Compose or Nginx is needed.
+Open Docker Desktop and run the following command from the project root:
 
 ```powershell
-docker logs -f square-one-deals
-docker stop square-one-deals
-docker start square-one-deals
+docker build -t square-one-deals:adaptive .
 ```
 
-To rebuild, stop and remove the old container, rebuild the image, and repeat the run command. Do not delete the named volume if you want to keep interactions. Test the For You page, view/save/simulated purchase, refresh and restart persistence. Docker build and browser testing must be verified locally before reporting success. Azure deployment is not included.
+## 2. Run the Container
+
+```powershell
+docker run -d --name square-one-adaptive -p 8083:8000 -v square-one-adaptive-data:/data square-one-deals:adaptive
+```
+
+## 3. Access the Application
+
+- Web Application: http://localhost:8083
+- API Documentation: http://localhost:8083/docs
+- Health Check: http://localhost:8083/health
+
+## 4. Container Management
+
+Start an existing container:
+
+```powershell
+docker start square-one-adaptive
+```
+
+Stop the container:
+
+```powershell
+docker stop square-one-adaptive
+```
+
+View container logs:
+
+```powershell
+docker logs -f square-one-adaptive
+```
+
+## 5. Rebuild After Code Changes
+
+```powershell
+docker stop square-one-adaptive
+docker rm square-one-adaptive
+docker build -t square-one-deals:adaptive .
+docker run -d --name square-one-adaptive -p 8083:8000 -v square-one-adaptive-data:/data square-one-deals:adaptive
+```
+
+## 6. Data Persistence
+
+The named Docker volume preserves SQLite interaction records and simulated purchase history across container restarts and replacements.
+
+Demonstration activity can be cleared through the Reset Demo functionality on the application's profile page without modifying the historical datasets or trained model.
+
+## 7. Container Architecture
+
+The Dockerfile uses a multi-stage build to compile the React frontend and package it alongside the FastAPI backend. Both components are served within a single container, eliminating the need for Docker Compose or Nginx.
+
+The application is configured for local deployment. Cloud deployment to Microsoft Azure remains a future enhancement.

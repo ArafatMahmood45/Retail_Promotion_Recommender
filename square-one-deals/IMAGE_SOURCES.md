@@ -1,7 +1,7 @@
-# Store imagery and usage
+# Image Assets
 
-The 50 store cards use **locally bundled, AI-generated illustrative product images**, individually labeled and assigned to each retailer based on its category. These are **not** official product photographs, official storefronts, or evidence of the retailer’s current inventory. They are designed to make the educational prototype visually complete without claiming that the synthetic promotions are real.
+The frontend uses locally stored AI-generated product illustrations and a shopping mall-themed banner. These images are for demonstration purposes and do not represent verified merchandise, actual retail locations, or official brand photography.
 
-Images are in `public/store-assets/store-01.webp` through `store-50.webp`. The mapping and source type for each store is recorded in `public/store-images.json`. Brand website favicon links remain available as secondary metadata, but these generated illustrations do not rely on a live image API. Category tiles retain their separate photography.
+Store names and promotion descriptions are obtained from the project datasets. Each of the 50 retail stores has a distinct representative image, while promotion images are selected based on their respective product categories.
 
-The base product collage was generated with OpenAI image generation for this project; each store image was individually cropped, composed, and labeled. Several stores in the same retail sector use variations of a category-appropriate product scene; all 50 finished assets are distinct files with different retailer names and compositions. Do not present these as official brand imagery.
+The image mappings are stored in public/offer-assets/image-map.json. All images are served locally without relying on external image requests.

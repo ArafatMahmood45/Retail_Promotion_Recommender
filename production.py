@@ -19,7 +19,13 @@ app.router.routes[:] = [route for route in app.routes if not (isinstance(route, 
 @app.get('/stores/{store_id}', include_in_schema=False)
 @app.get('/for-you', include_in_schema=False)
 @app.get('/profile', include_in_schema=False)
-def frontend(store_id: str = ''):
+@app.get('/offers', include_in_schema=False)
+@app.get('/offers/{promotion_id}', include_in_schema=False)
+@app.get('/cart', include_in_schema=False)
+@app.get('/checkout', include_in_schema=False)
+@app.get('/order-confirmation/{reference}', include_in_schema=False)
+@app.get('/saved', include_in_schema=False)
+def frontend(store_id: str = '', promotion_id: str = '', reference: str = ''):
     return FileResponse(DIST / 'index.html')
 
 app.mount('/', StaticFiles(directory=DIST), name='frontend-assets')

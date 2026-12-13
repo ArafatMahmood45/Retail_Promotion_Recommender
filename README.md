@@ -1,172 +1,254 @@
-# Retail Promotion Recommender
+# Retail Promotion Recommender — Square One Deals
 
-## Project Overview
+An AI-powered retail promotion recommendation prototype developed by Team 1B for the Artificial Intelligence Development & Applications capstone at Sheridan College.
 
-Retail Promotion Recommender is an AI-powered web application designed to help shoppers discover active promotions and discounts from retail stores at Square One Shopping Centre in Mississauga, Ontario.
+The application brings promotions from retail stores at Square One Shopping Centre in Mississauga, Ontario, into a single interface and personalizes the ranking of active offers using historical shopper interactions and recent shopping activity.
 
-The application aims to bring promotions from different retailers into one platform and provide personalized recommendations based on shoppers' interactions and interests.
+> **Academic demonstration:** Shopper accounts, promotions, interaction histories and checkout transactions are synthetic. Product images are illustrative and are not official retailer photographs. No real payments are processed.
 
-The current prototype uses **50 retail stores, 300 synthetic promotions, 500 synthetic users, and 32,000 generated interactions**.
 
-## Problem Statement
+## Project team
 
-Shoppers often miss discounts and limited-time promotions because information is spread across different retailer websites and platforms. This makes it difficult to discover relevant deals in one place.
+- **Fabian Akaeze** — Project Manager & Retail Product Analyst
+- **Kalik Reece** — AI/ML Engineer
+- **Arafat Mahmood** — Data & Backend Engineer
+- **Orukome Egbuwoku** — MLOps & Cloud Engineer
 
-Our solution brings retail promotions together in a single application and uses machine learning to personalize how promotions are presented to each shopper.
+## Features
 
-## Project Objectives
+- Discover stores, search offers, and browse by retail category.
+- Receive up to 10 personalized, active, unpurchased promotions on the For You page.
+- View offer details, save promotions, and add offers to a shopping cart.
+- Complete a simulated checkout and review stored order confirmations.
+- Record shopper interactions in SQLite and update recommendations without retraining the model.
+- Switch among synthetic shopper profiles and select a demonstration date.
+- Run the React frontend and FastAPI backend in a single Docker container.
 
-- Collect and organize retail store and promotion information.
-- Generate realistic synthetic shopper interaction data.
-- Develop a Hybrid Neural Collaborative Filtering (Hybrid NCF) recommendation model using PyTorch.
-- Predict relevance scores for promotions based on shopper interactions and promotion characteristics.
-- Build a web application for browsing stores and personalized promotions.
-- Integrate a PostgreSQL database and FastAPI backend.
-- Deploy the completed prototype on Microsoft Azure.
+## Technology stack
 
-## Dataset Development
+| Layer | Technology |
+|---|---|
+| Data generation and preparation | Python, Pandas, NumPy |
+| Model development and inference | PyTorch |
+| Backend API | FastAPI, Pydantic, Uvicorn |
+| Frontend | React, React Router, Vite, JavaScript, CSS |
+| Storage | CSV datasets and SQLite for new interactions and demo orders |
+| Packaging | Docker (multi-stage, single-container build) |
+| Version control | Git and GitHub |
 
-The project uses four main datasets:
+## Data preparation
 
 | Dataset | Records | Description |
 |---|---:|---|
 | Users | 500 | Synthetic shopper accounts |
 | Stores | 50 | Retail store names and categories |
-| Promotions | 300 | Synthetic discounts, promotion types, product categories, and validity dates |
+| Promotions | 300 | Synthetic discounts, product categories, and validity dates |
 | Interactions | 32,000 | Simulated views, clicks, saves, and purchases |
 
-### Synthetic Interaction Generation
+`generate_interactions.py` generates reproducible, preference-weighted interaction data with exploration and promotion-validity constraints. `prepare_training_data.py` validates IDs, relationships and timestamps, joins the source datasets, encodes categorical features, and standardizes discount values using training-set statistics.
 
-A Python script (`generate_interactions.py`) was developed to generate shopper interactions using probabilistic rules.
+The model does not receive the synthetic preference profiles used to generate the interaction data.
 
-The script considers shoppers' preferred stores, categories, promotion types, discount sensitivity, and exploration probability.
+### Chronological data split
 
-These preferences influence the likelihood of interacting with particular promotions while allowing shoppers to explore other categories.
-
-The generated interactions are validated against user account creation dates and promotion validity periods.
-
-**Note:** All promotions and shopper interactions are synthetic and do not represent verified retailer offers or actual customer behavior.
-
-## Data Preparation
-
-The `prepare_training_data.py` script was developed to:
-
-1. Validate the four main datasets.
-2. Combine users, stores, promotions, and interactions into `model_dataset.csv`.
-3. Prepare and encode features for machine learning.
-4. Split the interaction records chronologically into training, validation, and testing datasets.
-
-### Dataset Split
-
-| Dataset | Records | Percentage |
+| Split | Interactions | Share |
 |---|---:|---:|
 | Training | 22,400 | 70% |
 | Validation | 4,800 | 15% |
-| Testing | 4,800 | 15% |
+| Test | 4,800 | 15% |
 
-The synthetic preferences used to generate interactions are excluded from model training. This allows the model to learn shopper interests from observed interaction patterns.
+## Recommendation approach
 
-## Recommendation Model Development
+The project initially implemented a Hybrid Neural Collaborative Filtering model, then experimented with interaction weighting, removing promotion-ID embeddings, and a history-aware neural recommendation model.
 
-An initial **Hybrid Neural Collaborative Filtering (Hybrid NCF)** model has been implemented using PyTorch.
+The deployed version uses the trained **HistoryRecommender** model combined with **session-aware adaptive ranking**.
 
-The model combines:
+1. The neural network represents promotions using learned embeddings of store, store category, product category, promotion type and discount unit, together with the standardized discount value.
+2. A weighted representation of up to 40 prior positive interactions captures historical shopper interests.
+3. A catalog-based affinity component combines store, store-category and product-family similarity with historical interaction recency.
+4. New interactions recorded on the selected demonstration date receive an additional session-aware weight. The component prioritizes recently engaged product categories and stores.
+5. Active promotions are filtered by their validity dates, previously purchased offers are excluded, and the highest-scoring 10 offers (or fewer if not enough are available) are returned.
 
-- **Collaborative signals:** User and promotion interaction patterns.
-- **Content features:** Store information, product categories, promotion types, and discount characteristics.
+### Interaction signals
 
-The model predicts engagement relevance scores that can be used to rank promotions for individual shoppers.
+| Recorded action | Weight |
+|---|---:|
+| Passive view | 0 |
+| Click / View offer button | 1 |
+| Save | 2 |
+| Confirmed purchase | 3 |
 
-### Model Training
+Adding an offer to the cart is not a purchase. The checkout writes purchase events only when the simulated order is confirmed.
 
-The `train_recommender.py` script:
+The adaptive ranking layer includes a historical affinity weight of 0.05 and a 90-day recency half-life, selected on the validation split. The current-day session component uses up to eight distinct recent offers, preserves the strongest engagement signal per offer, and gives more emphasis to recent signals. The session blend is capped below 0.75.
 
-1. Loads the prepared training and validation datasets.
-2. Builds and trains the Hybrid NCF neural network.
-3. Uses sampled unobserved promotions as negative training examples.
-4. Evaluates the model using held-out interactions.
-5. Saves the trained model as model_artifacts/hybrid_recommender.pt, along with feature mappings and evaluation results in model_artifacts/test_metrics.json.
+The trained neural network weights are not updated during shopping. Instead, the system uses new interaction records to recalculate input history and relevance scores immediately. Ranking scores express relative relevance, not calibrated purchase probabilities.
 
-### Model Evaluation and Baseline Comparison
+## Evaluation
 
-The Hybrid NCF model was trained for 12 epochs and evaluated using held-out synthetic shopper interactions.
+The popularity-based baseline ranks offers by positive training engagement alone. Offline evaluation uses the same 417 eligible test shoppers, with active, previously unseen promotions as candidates. Clicks, saves and purchases are treated as relevant held-out interactions.
 
-To assess its recommendation performance, a **popularity-based recommendation baseline** was implemented in `evaluate_baseline.py`.
+| Metric (Top 10) | Popularity baseline | Original history-aware model | Adaptive ranking |
+|---|---:|---:|---:|
+| Precision@10 | 6.91% | 8.08% | **8.78%** |
+| Recall@10 | 30.87% | 34.20% | **36.61%** |
+| Hit Rate@10 | 54.20% | 59.23% | **60.43%** |
 
-The baseline ranks promotions according to the number of clicks, saves, and purchases recorded in the training dataset. Unlike the Hybrid NCF model, it does not learn individual shopper preferences or use promotion characteristics to predict relevance.
+- Precision@10: average fraction of the ten recommendation positions containing relevant test offers.
+- Recall@10: average fraction of eligible relevant test offers retrieved in the top ten.
+- Hit Rate@10: fraction of evaluated shoppers receiving at least one relevant recommendation.
 
-Both recommendation approaches were evaluated using the same 417 eligible test users, with consistent evaluation criteria:
+The adaptive configuration improves Top-10 metrics while reducing Top-5 performance compared with the original history-aware model (precision 9.30% to 9.02%, recall 19.63% to 18.97%, hit rate 39.57% to 36.69%). The application targets Top-10 recommendations.
 
-- Only promotions active at the evaluation timestamp were considered.
-- Promotions previously interacted with during training and validation were excluded.
-- Clicks, saves, and purchases were treated as positive interactions.
-- Recommendation performance was measured using Precision@5, Recall@5, and Hit Rate@5.
+These results measure offline ranking on synthetic interactions, without extra demo-session events. The separate current-session component was verified through controlled interaction replays and FastAPI/SQLite integration tests; these are behavioral demonstrations, not additional offline accuracy estimates.
 
-#### Model Performance Comparison
+## Application architecture
 
-| Evaluation Metric | Hybrid NCF | Popularity Baseline |
-|---|---:|---:|
-| Precision@5 | **7.29%** | 5.42% |
-| Recall@5 | **14.95%** | 11.92% |
-| Hit Rate@5 | **31.65%** | 24.46% |
+```mermaid
+flowchart LR
+    CSV["Synthetic CSV datasets"] --> Prep["Data preparation"]
+    Prep --> Train["PyTorch training"]
+    Train --> Model["Saved model checkpoint"]
+    CSV --> Rank["Adaptive ranking"]
+    Model --> Rank
+    UI["React shopping interface"] <-->|HTTP| API["FastAPI"]
+    API --> DB[("SQLite: interactions and orders")]
+    DB --> Rank
+    API --> Rank
+    Rank --> API
+```
 
-The Hybrid NCF model outperformed the popularity-based baseline across all three evaluation metrics.
+During checkout, FastAPI validates selected promotions and writes the order and its purchase events in one SQLite transaction. The recommender reads the recorded activity on subsequent requests. Demo interactions, orders and carts are scoped to the selected shopper and date.
 
-These results suggest that combining shopper interaction patterns with store and promotion features can improve recommendation ranking compared with relying solely on historical promotion popularity.
+## Run with Docker (recommended)
 
-The trained model, feature mappings, and evaluation results are saved in the `model_artifacts/` directory.
+### Prerequisites
 
-**Note:** All results are based on synthetic shopper interactions and do not represent validated performance with real customers.
+- Docker Desktop running on your computer.
+- A copy of this project containing the prepared data, model checkpoint and frontend source.
 
-## Technology Stack
+Open PowerShell in the project root:
 
-- **Python, Pandas & NumPy:** Data generation and processing
-- **PyTorch:** Hybrid recommendation model development
-- **PostgreSQL:** Relational database (planned integration)
-- **FastAPI:** Backend API (planned)
-- **Streamlit:** Web application interface (planned)
-- **Docker:** Containerization (planned)
-- **Microsoft Azure:** Cloud deployment (planned)
-- **Git & GitHub:** Version control and collaboration
+```powershell
+docker build -t square-one-deals:adaptive .
+docker run -d --name square-one-adaptive -p 127.0.0.1:8083:8000 -v square-one-adaptive-data:/data square-one-deals:adaptive
+```
 
-## Project Team
+- Application: http://localhost:8083
+- Interactive API documentation: http://localhost:8083/docs
+- Health check: http://localhost:8083/health
 
-- **Fabian Akaeze:** Project Manager & Retail Product Analyst
-- **Kalik Reece:** AI/ML Engineer
-- **Arafat Mahmood:** Data & Backend Engineer
-- **Orukome Egbuwoku:** MLOps & Cloud Engineer
+The multi-stage Dockerfile compiles React and packages its static assets with the FastAPI backend. The named volume persists the SQLite database across container replacements.
 
-## Project Status
+To inspect logs or stop the app:
 
-### Completed
+```powershell
+docker logs -f square-one-adaptive
+docker stop square-one-adaptive
+```
 
-- [x] Initialized the project repository and development environment.
-- [x] Prepared 50 retail store records.
-- [x] Created 300 synthetic promotions with categories and validity periods.
-- [x] Generated 500 synthetic shopper profiles and preferences.
-- [x] Developed Python-based synthetic interaction generation.
-- [x] Generated 32,000 shopper interactions.
-- [x] Combined and validated the datasets for machine learning.
-- [x] Prepared training, validation, and test datasets.
-- [x] Implemented and trained an initial Hybrid NCF recommendation model.
-- [x] Evaluated the initial model and saved its trained parameters.
-- - [x] Implemented a popularity-based recommendation baseline using historical shopper engagement.
-- [x] Evaluated Hybrid NCF against the popularity baseline using consistent candidate eligibility and ranking metrics.
+If the container already exists, restart it with `docker start square-one-adaptive`. To rebuild after editing the source, stop and remove that container, rebuild the image, and repeat the run command. Keep the named volume to preserve recorded demo activity.
 
-### Remaining Work
+## Run without Docker (development)
 
-- [ ] Improve model performance and evaluate recommendations at different ranking sizes.
-- [ ] Create and populate the PostgreSQL database.
-- [ ] Develop FastAPI endpoints for stores, promotions, and personalized recommendations.
-- [ ] Build the Streamlit user interface.
-- [ ] Connect user interactions to the backend and recommendation system.
-- [ ] Integrate and test the complete application.
-- [ ] Containerize the application using Docker.
-- [ ] Deploy the prototype to Microsoft Azure.
-- [ ] Complete final testing, documentation, and project demonstration.
+Use Python 3.11 or a compatible environment and Node.js 22. From the project root, activate an existing Python virtual environment or create one if necessary:
 
-## Expected Outcome
+```powershell
+python -m venv retail_venv
+.\retail_venv\Scripts\Activate.ps1
+python -m pip install -r requirements-docker.txt
+python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
 
-The completed application will allow shoppers to browse active promotions from participating retail stores and receive personalized promotion rankings based on their interaction history.
+In a second terminal:
 
-The prototype will demonstrate how data engineering, machine learning, backend development, and cloud technologies can be combined to build a retail recommendation system.
+```powershell
+cd square-one-deals
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. Vite proxies frontend API requests to FastAPI on port 8000.
+
+### Reproduce offline evaluation
+
+Run from the project root in the Python environment (not inside the minimal production image):
+
+```powershell
+python evaluate_adaptive_ranking.py
+```
+
+This compares the original history-aware model with adaptive historical ranking and creates `model_artifacts/test_metrics_adaptive.json`. It does not overwrite the original test metrics or retrain the model.
+
+To inspect recommendation inference from the command line:
+
+```powershell
+python recommend.py --user 1 --top 10 --date 2026-08-21
+```
+
+## Demonstration walkthrough
+
+Use the same date, **August 21, 2026**, across all three profiles. There are 42 active promotions from 41 stores on this date. In Profile, select the shopper and date, apply the changes and reset only that shopper/date's demo activity before starting the demonstration.
+
+| Shopper | First visit | Then view and save offers at | Expected emphasis after interaction |
+|---|---|---|---|
+| 1 | For You | Browns Shoes, Skechers, SoftMoc | Footwear |
+| 3 | For You | Sephora, Bath & Body Works, Aesop | Beauty and skincare |
+| 6 | For You | Apple, Samsung, Bell | Electronics |
+
+Show the initial For You recommendations, interact with the three offers, then return to For You and compare the rankings. In controlled replays, the system prioritized six footwear-related offers for Shopper 1, five beauty offers for Shopper 3, and four electronics offers for Shopper 6. Exact rankings depend on the recorded activity and the available catalog.
+
+Demonstrate checkout by adding one or more active offers to the cart, proceeding to checkout, and placing a simulated order. Show the confirmation, order history, and the updated recommendations, which exclude the purchased offers.
+
+## API endpoints
+
+In development, call these paths directly. In the bundled production app, the frontend uses the same-origin `/api` prefix; the original API paths are also available.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Check model availability |
+| GET | `/recommendations/{user_id}` | Retrieve personalized promotions with `top_k` and `as_of` parameters |
+| POST | `/interactions` | Record a shopper interaction |
+| GET | `/interactions/{user_id}` | Retrieve recorded demo interactions |
+| DELETE | `/interactions/{user_id}` | Reset selected demo activity and orders |
+| POST | `/orders` | Create a simulated checkout order |
+| GET | `/orders/{user_id}` | List a shopper's orders |
+| GET | `/orders/{user_id}/{reference}` | Retrieve a stored order confirmation |
+
+## Repository structure
+
+```text
+Retail_Promotion_Recommender/
+├── generate_interactions.py        # Synthetic event generation
+├── prepare_training_data.py        # Validation and preprocessing
+├── train_recommender.py            # Initial Hybrid NCF experiments
+├── train_recommender_no_promo_id.py # Promotion-ID ablation
+├── train_history_recommender.py    # History-aware neural model
+├── evaluate_baseline.py            # Popularity baseline comparison
+├── evaluate_adaptive_ranking.py    # Adaptive ranking evaluation
+├── recommend.py                   # Inference and adaptive ranking
+├── api.py                         # FastAPI and SQLite integration
+├── production.py                  # Bundled frontend and backend
+├── app.py                         # Earlier Streamlit prototype
+├── users.csv
+├── stores.csv
+├── promotions_with_categories.csv
+├── synthetic_user_preferences.csv
+├── interactions.csv
+├── prepared_data/                 # Splits and feature mappings
+├── model_artifacts/               # Checkpoints and evaluation metrics
+├── square-one-deals/              # React frontend and catalog assets
+├── Dockerfile
+├── .dockerignore
+└── requirements-docker.txt
+```
+
+## Project status and limitations
+
+- Completed: synthetic data generation, preprocessing, neural model experiments, baseline evaluation, adaptive ranking, React frontend, FastAPI integration, SQLite activity tracking, cart, simulated checkout, and single-container Docker configuration.
+- The application is designed for a local academic demonstration, not production deployment. Azure deployment is future work; PostgreSQL was considered in the project plan but the implemented storage is CSV plus SQLite.
+- Synthetic data does not establish performance on actual customer behavior. Real deployment would require permission to use retailer data, genuine interaction data, authentication, account isolation, privacy controls, and real-world evaluation.
+- No live inventory, real payment processing, delivery, or store redemption service is implemented.
+- The limited and date-dependent promotion catalog means not all ten results can always match a narrow shopping interest.
+
