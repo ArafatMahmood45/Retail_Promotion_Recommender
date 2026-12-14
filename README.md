@@ -6,6 +6,14 @@ The application brings promotions from retail stores at Square One Shopping Cent
 
 > **Academic demonstration:** Shopper accounts, promotions, interaction histories and checkout transactions are synthetic. Product images are illustrative and are not official retailer photographs. No real payments are processed.
 
+## Live Demonstration
+
+The application is deployed on Railway using Docker, integrating React,
+FastAPI, PyTorch and SQLite in a single container.
+
+[Access Square One Deals](https://retailpromotionrecommender-production.up.railway.app/)
+
+Note: The application may take a few seconds to load after inactivity.
 
 ## Project team
 
